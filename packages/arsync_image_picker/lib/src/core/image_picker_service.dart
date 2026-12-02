@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as path;
 
@@ -27,12 +27,26 @@ class ArsyncImagePicker {
   /// UI provider
   final ImagePickerUIProvider uiProvider;
 
+  /// Quality (0 to 100) passed to image_picker when picking
+  final int imageQuality;
+
+  /// Runs before the gallery or camera opens, return false to stop the pick.
+  /// Use it for app permission checks.
+  final Future<bool> Function(BuildContext context, ImageSource source)?
+  canPick;
+
+  /// Called with the validator's errorMessage when an image is rejected
+  final void Function(String errorMessage)? onRejected;
+
   ArsyncImagePicker({
     ImagePickerUIConfig? uiConfig,
     List<ImageValidator>? validators,
     List<ImageProcessor>? processors,
     ImagePickerUIProvider? uiProvider,
     this.appname = 'This app',
+    this.imageQuality = 20,
+    this.canPick,
+    this.onRejected,
   }) : uiConfig = uiConfig ?? const ImagePickerUIConfig(),
        validators = validators ?? [],
        processors = processors ?? [],
@@ -70,6 +84,7 @@ class ArsyncImagePicker {
       context,
       onImageSelected,
     );
+    if (!context.mounted) return null;
 
     if (processedImages == null) return null;
 
@@ -112,6 +127,7 @@ class ArsyncImagePicker {
       context,
       onImageSelected,
     );
+    if (!context.mounted) return null;
 
     if (processedImages == null) return null;
 
@@ -147,6 +163,7 @@ class ArsyncImagePicker {
       context,
       onImageSelected,
     );
+    if (!context.mounted) return null;
 
     if (processedImages == null) return null;
 
@@ -209,6 +226,7 @@ class ArsyncImagePicker {
         if (!await validator.validate(image)) {
           isValid = false;
           debugPrint('Image validation failed: ${validator.errorMessage}');
+          onRejected?.call(validator.errorMessage);
           break;
         }
       }
@@ -245,14 +263,19 @@ class ArsyncImagePicker {
     bool allowMultiples,
     String appname,
   ) async {
+    if (canPick != null && !await canPick!(context, ImageSource.gallery)) {
+      return null;
+    }
     if (allowMultiples) {
-      final pickedImages = await ImagePicker().pickMultiImage(imageQuality: 20);
+      final pickedImages = await ImagePicker().pickMultiImage(
+        imageQuality: imageQuality,
+      );
       if (pickedImages.isEmpty) return null;
       return pickedImages;
     } else {
       final pickedImage = await ImagePicker().pickImage(
         source: ImageSource.gallery,
-        imageQuality: 20,
+        imageQuality: imageQuality,
       );
       if (pickedImage == null) return null;
       return [pickedImage];
@@ -261,9 +284,12 @@ class ArsyncImagePicker {
 
   /// Take a photo
   Future<XFile?> _takePhoto(BuildContext context, String appname) async {
+    if (canPick != null && !await canPick!(context, ImageSource.camera)) {
+      return null;
+    }
     final pickedImage = await ImagePicker().pickImage(
       source: ImageSource.camera,
-      imageQuality: 20,
+      imageQuality: imageQuality,
     );
     if (pickedImage == null) return null;
     return pickedImage;

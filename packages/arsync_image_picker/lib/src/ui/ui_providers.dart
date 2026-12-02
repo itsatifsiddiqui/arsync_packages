@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../core/config.dart';
@@ -107,8 +107,8 @@ class _DefaultSheetState extends State<_DefaultSheet> {
         ? Colors.white.withValues(alpha: .12)
         : Colors.black.withValues(alpha: .12);
     final adaptive26 = isDark
-        ? Colors.white.withValues(alpha: .12)
-        : Colors.black.withValues(alpha: .12);
+        ? Colors.white.withValues(alpha: .26)
+        : Colors.black.withValues(alpha: .26);
 
     return Material(
       color: theme.scaffoldBackgroundColor,

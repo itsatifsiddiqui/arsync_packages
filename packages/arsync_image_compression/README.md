@@ -27,7 +27,7 @@ dependencies:
 import 'package:arsync_image_picker/arsync_image_picker.dart';
 import 'package:arsync_image_compression/arsync_image_compression.dart';
 
-final picker = SuperImagePickerService();
+final picker = ArsyncImagePicker();
 
 // Add compression processor
 picker.addProcessor(ImageCompressionProcessor(targetMaxSizeMB: 5.0));
@@ -72,8 +72,8 @@ The compression processor uses a smart multi-attempt approach:
 1. **Check if compression needed** - Only compresses if image exceeds target size
 2. **Initial compression** - Starts with your specified quality setting
 3. **Iterative reduction** - If still too large, reduces quality by 30% and tries again
-4. **Quality threshold** - Stops when reaching minimum quality to prevent over-compression
-5. **Attempt limit** - Maximum attempts to prevent infinite loops
+4. **Size step down** - Each pass limits the shorter side to a size from `maxDimensions` (default `[1920, 1440, 1152, 922, 738, 720]`). The first size is used until quality reaches the minimum, then each next pass moves one step down and stays on the last one
+5. **Attempt limit** - Maximum attempts to prevent infinite loops. The size step down only starts after quality reaches `minQuality`, so raise `maxAttempts` (for example 5) to reach the smaller sizes
 
 
 ## Dependencies

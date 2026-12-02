@@ -63,7 +63,9 @@ class FormatConverterProcessor implements ImageProcessor {
     // Write the new file
     await XFile.fromData(
       encodedBytes,
-      mimeType: 'image/$extension',
+      mimeType: targetFormat == ImageFormatType.png
+          ? 'image/png'
+          : 'image/jpeg',
     ).saveTo(newPath);
 
     return XFile(newPath);

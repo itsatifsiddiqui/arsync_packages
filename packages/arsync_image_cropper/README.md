@@ -14,8 +14,8 @@ Add both packages to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  arsync_image_picker: ^0.1.0
-  arsync_image_cropper: ^0.1.0
+  arsync_image_picker: ^0.0.5
+  arsync_image_cropper: ^0.0.5
 ```
 
 
@@ -94,12 +94,31 @@ picker.addProcessor(ImageCroppingProcessor(
 ));
 ```
 
+### Opening Preset
+
+The Android cropper opens on the first of `aspectRatioPresets`, or on `original` when none are set. Use `initAspectRatio` to choose it yourself.
+
+```dart
+picker.addProcessor(ImageCroppingProcessor(
+  options: CropOptions(
+    initAspectRatio: CropAspectRatioPreset.square,
+    aspectRatioPresets: [
+      CropAspectRatioPreset.square,
+      CropAspectRatioPreset.original,
+    ],
+  ),
+));
+```
+
+`CropAspectRatioPreset` and `CropAspectRatio` come from `package:image_cropper/image_cropper.dart`.
+
 ### UI Customization
 
 ```dart
 picker.addProcessor(ImageCroppingProcessor(
   options: CropOptions(
     title: 'Crop Your Image',
+    toolbarColor: Colors.black, // Android toolbar
     lockAspectRatio: false,
     aspectRatioPresets: [
       CropAspectRatioPreset.original,

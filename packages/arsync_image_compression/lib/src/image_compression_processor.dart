@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:arsync_image_picker/arsync_image_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:path/path.dart' as path;
 
@@ -13,12 +13,17 @@ class ImageCompressionProcessor implements ImageProcessor {
   final int minQuality;
   final int maxAttempts;
 
+  /// Shorter side for each pass. The first is used until quality reaches
+  /// [minQuality], then each next pass moves one step, staying on the last.
+  final List<int> maxDimensions;
+
   ImageCompressionProcessor({
     required this.targetMaxSizeMB,
     this.quality = 80,
     this.minQuality = 10,
     this.maxAttempts = 3,
-  });
+    this.maxDimensions = const [1920, 1440, 1152, 922, 738, 720],
+  }) : assert(maxDimensions.isNotEmpty);
 
   @override
   FutureOr<bool> shouldProcess(XFile image, _, _) async {
@@ -30,17 +35,16 @@ class ImageCompressionProcessor implements ImageProcessor {
   @override
   Future<XFile> process(XFile image, _, _) async {
     final extension = ArsyncImagePicker.getFileExtension(image.path);
-    CompressFormat format;
-
-    if (extension == '.png') {
-      format = CompressFormat.png;
-    } else {
-      format = CompressFormat.jpeg;
-    }
+    final isPng = extension == '.png';
+    final format = isPng ? CompressFormat.png : CompressFormat.jpeg;
+    // flutter_image_compress needs the temp name to match the format,
+    // so a .heic source still gets a .jpg temp file.
+    final tempExtension = isPng ? '.png' : '.jpg';
 
     XFile currentImage = image;
     int currentQuality = quality;
     int attempts = 0;
+    int dimensionIndex = 0;
 
     while (attempts < maxAttempts) {
       // Check if the image is already small enough
@@ -52,7 +56,7 @@ class ImageCompressionProcessor implements ImageProcessor {
       // Create a temporary file path for compression
       final dir = path.dirname(currentImage.path);
       final filename = path.basenameWithoutExtension(currentImage.path);
-      final tempPath = path.join(dir, '${filename}_temp$extension');
+      final tempPath = path.join(dir, '${filename}_temp$tempExtension');
 
       try {
         // Compress the image to temporary path
@@ -61,6 +65,8 @@ class ImageCompressionProcessor implements ImageProcessor {
           tempPath,
           quality: currentQuality,
           format: format,
+          minWidth: maxDimensions[dimensionIndex],
+          minHeight: maxDimensions[dimensionIndex],
         );
 
         if (result != null) {
@@ -97,6 +103,7 @@ class ImageCompressionProcessor implements ImageProcessor {
       currentQuality = (currentQuality * 0.7).round();
       if (currentQuality < minQuality) {
         currentQuality = minQuality;
+        if (dimensionIndex < maxDimensions.length - 1) dimensionIndex++;
       }
 
       attempts++;

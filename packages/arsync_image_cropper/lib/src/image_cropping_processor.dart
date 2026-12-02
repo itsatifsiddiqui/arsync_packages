@@ -29,7 +29,9 @@ class ImageCroppingProcessor implements ImageProcessor {
           options.uiSettings ??
           [
             AndroidUiSettings(
+              toolbarColor: options.toolbarColor,
               initAspectRatio:
+                  options.initAspectRatio ??
                   options.aspectRatioPresets?.first ??
                   CropAspectRatioPreset.original,
               lockAspectRatio:

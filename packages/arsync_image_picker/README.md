@@ -86,6 +86,37 @@ final image = await picker.pickImageFromGallery(context: context);
 final image = await picker.pickImageFromCamera(context: context);
 ```
 
+### Pick Quality
+
+```dart
+// Quality image_picker picks at, 0 to 100 (default is 20)
+final picker = ArsyncImagePicker(imageQuality: 85);
+```
+
+### Check Before Picking
+
+`canPick` runs before the gallery or camera opens. Return false to stop the pick, for example when a permission is missing.
+
+```dart
+final picker = ArsyncImagePicker(
+  canPick: (context, source) async {
+    if (source == ImageSource.camera) return await askForCameraAccess(context);
+    return true;
+  },
+);
+```
+
+### Rejected vs Cancelled
+
+The pick methods return null both when the user cancels and when a validator rejects the image. Use `onRejected` to know when it was a validator.
+
+```dart
+final picker = ArsyncImagePicker(
+  validators: [FileSizeValidator(maxSizeMB: 5.0)],
+  onRejected: (errorMessage) => showError(errorMessage),
+);
+```
+
 ## Built-in Features
 
 ### File Size Validation
@@ -136,6 +167,27 @@ final picker = ArsyncImagePicker(
     cameraButtonText: 'Take New Photo',
   ),
 );
+```
+
+### Your Own Sheet
+
+Implement `ImagePickerUIProvider` to show your own sheet. It gets the `config`, an optional `onRemove`, and the `chooseFromPhotos` and `takePhoto` functions to call from your buttons. Your sheet can ignore `config.title` and show its own title.
+
+```dart
+class MySheet implements ImagePickerUIProvider {
+  @override
+  Future<List<XFile>?> showImagePickerUI({
+    required BuildContext context,
+    required bool allowMultiple,
+    required ImagePickerUIConfig config,
+    Function? onRemove,
+    required String appname,
+    required ChooseFromPhotos chooseFromPhotos,
+    required TakePhoto takePhoto,
+  }) {
+    // Show your sheet and pop it with the picked images
+  }
+}
 ```
 
 ## Available Addons
