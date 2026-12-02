@@ -48,14 +48,14 @@ class _RejectAll implements ImageValidator {
 void main() {
   group('SuperImagePickerService', () {
     test('should initialize with default config', () {
-      final service = ArsyncImagePicker();
+      final service = ArsyncImagePicker(imageQuality: 100);
       expect(service.validators, isEmpty);
       expect(service.processors, isEmpty);
       expect(service.appname, 'This app');
     });
 
     test('should add validators and processors', () {
-      final service = ArsyncImagePicker();
+      final service = ArsyncImagePicker(imageQuality: 100);
       final validator = FileSizeValidator(maxSizeMB: 5.0);
       final processor = FileNameProcessor(newFileName: 'test');
 
@@ -98,6 +98,7 @@ void main() {
       final calls = _fakeImagePicker();
       final sources = <ImageSource>[];
       final picker = ArsyncImagePicker(
+        imageQuality: 100,
         canPick: (context, source) async {
           sources.add(source);
           return false;
@@ -117,6 +118,7 @@ void main() {
       final calls = _fakeImagePicker();
       final sources = <ImageSource>[];
       final picker = ArsyncImagePicker(
+        imageQuality: 100,
         canPick: (context, source) async {
           sources.add(source);
           return false;
@@ -132,18 +134,17 @@ void main() {
       expect(calls, isEmpty);
     });
 
-    testWidgets('lets the pick run with the default quality of 20', (
-      tester,
-    ) async {
+    testWidgets('lets the pick run when it returns true', (tester) async {
       final calls = _fakeImagePicker();
       final picker = ArsyncImagePicker(
+        imageQuality: 100,
         canPick: (context, source) async => true,
       );
 
       await picker.pickImageFromGallery(context: await _pumpContext(tester));
 
       expect(calls.single.method, 'pickImage');
-      expect(calls.single.arguments['imageQuality'], 20);
+      expect(calls.single.arguments['imageQuality'], 100);
     });
 
     testWidgets('passes imageQuality to image_picker', (tester) async {
@@ -162,6 +163,7 @@ void main() {
     ) async {
       final messages = <String>[];
       final picker = ArsyncImagePicker(
+        imageQuality: 100,
         validators: [_RejectAll()],
         onRejected: messages.add,
       );

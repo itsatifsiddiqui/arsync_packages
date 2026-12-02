@@ -27,7 +27,7 @@ dependencies:
 import 'package:arsync_image_picker/arsync_image_picker.dart';
 import 'package:arsync_image_compression/arsync_image_compression.dart';
 
-final picker = ArsyncImagePicker();
+final picker = ArsyncImagePicker(imageQuality: 100);
 
 // Add compression processor
 picker.addProcessor(ImageCompressionProcessor(targetMaxSizeMB: 5.0));

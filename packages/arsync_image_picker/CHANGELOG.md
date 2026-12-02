@@ -1,3 +1,7 @@
+## 0.0.6
+
+* `imageQuality` is now required (1 to 100), so apps choose it instead of getting 20.
+
 ## 0.0.5
 
 * Moved to `material_ui` and `cupertino_ui`, minimum is now Dart 3.12 and Flutter 3.44.

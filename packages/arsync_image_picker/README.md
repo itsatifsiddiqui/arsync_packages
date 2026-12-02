@@ -28,7 +28,7 @@ dependencies:
 import 'package:arsync_image_picker/arsync_image_picker.dart';
 
 // Create a picker instance
-final picker = ArsyncImagePicker();
+final picker = ArsyncImagePicker(imageQuality: 100);
 
 // Add optional validators
 picker.addValidator(FileSizeValidator(maxSizeMB: 5.0));
@@ -45,7 +45,7 @@ final images = await picker.pickImages(context: context);
 ### Single Image
 
 ```dart
-final picker = ArsyncImagePicker();
+final picker = ArsyncImagePicker(imageQuality: 100);
 
 final image = await picker.pickImage(
   context: context,
@@ -89,7 +89,8 @@ final image = await picker.pickImageFromCamera(context: context);
 ### Pick Quality
 
 ```dart
-// Quality image_picker picks at, 0 to 100 (default is 20)
+// Required. JPEG quality from 1 to 100 that image_picker reads the photo at.
+// 100 keeps the photo as taken, lower values give smaller but blurrier files.
 final picker = ArsyncImagePicker(imageQuality: 85);
 ```
 
@@ -99,6 +100,7 @@ final picker = ArsyncImagePicker(imageQuality: 85);
 
 ```dart
 final picker = ArsyncImagePicker(
+  imageQuality: 100,
   canPick: (context, source) async {
     if (source == ImageSource.camera) return await askForCameraAccess(context);
     return true;
@@ -112,6 +114,7 @@ The pick methods return null both when the user cancels and when a validator rej
 
 ```dart
 final picker = ArsyncImagePicker(
+  imageQuality: 100,
   validators: [FileSizeValidator(maxSizeMB: 5.0)],
   onRejected: (errorMessage) => showError(errorMessage),
 );
@@ -145,6 +148,7 @@ picker.addProcessor(FormatConverterProcessor(
 
 ```dart
 final picker = ArsyncImagePicker(
+  imageQuality: 100,
   uiProvider: DefaultImagePickerUI(),
 );
 ```
@@ -153,6 +157,7 @@ final picker = ArsyncImagePicker(
 
 ```dart
 final picker = ArsyncImagePicker(
+  imageQuality: 100,
   uiProvider: CupertinoImagePickerUI(),
 );
 ```
@@ -161,6 +166,7 @@ final picker = ArsyncImagePicker(
 
 ```dart
 final picker = ArsyncImagePicker(
+  imageQuality: 100,
   uiConfig: ImagePickerUIConfig(
     title: 'Select Photo',
     galleryButtonText: 'Choose from Library',

@@ -69,7 +69,10 @@ class _ImagePickerDemoState extends State<ImagePickerDemo> {
 
   void _setupPickers() {
     // Standard picker with basic naming
-    _standardPicker = ArsyncImagePicker(appname: 'Image Picker Demo');
+    _standardPicker = ArsyncImagePicker(
+      appname: 'Image Picker Demo',
+      imageQuality: 100,
+    );
     _standardPicker.addValidator(FileSizeValidator(maxSizeMB: 10.0));
     _standardPicker.addProcessor(FileNameProcessor(newFileName: 'demo_image'));
     _standardPicker.addProcessor(
@@ -78,7 +81,10 @@ class _ImagePickerDemoState extends State<ImagePickerDemo> {
     _standardPicker.addProcessor(ImageCroppingProcessor());
 
     // Advanced picker with index-based naming and custom generator
-    _advancedPicker = ArsyncImagePicker(appname: 'Advanced Demo');
+    _advancedPicker = ArsyncImagePicker(
+      appname: 'Advanced Demo',
+      imageQuality: 100,
+    );
     _advancedPicker.addValidator(FileSizeValidator(maxSizeMB: 10.0));
     _advancedPicker.addProcessor(
       FileNameProcessor(
@@ -213,7 +219,10 @@ class _ImagePickerDemoState extends State<ImagePickerDemo> {
 
     try {
       // Create a temporary service just for cropping this individual image
-      final croppingService = ArsyncImagePicker(appname: 'Individual Crop');
+      final croppingService = ArsyncImagePicker(
+        appname: 'Individual Crop',
+        imageQuality: 100,
+      );
 
       // Add only the cropping processor with custom options
       croppingService.addProcessor(

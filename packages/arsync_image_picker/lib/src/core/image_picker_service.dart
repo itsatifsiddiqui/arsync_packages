@@ -27,7 +27,7 @@ class ArsyncImagePicker {
   /// UI provider
   final ImagePickerUIProvider uiProvider;
 
-  /// Quality (0 to 100) passed to image_picker when picking
+  /// JPEG quality from 1 to 100 that image_picker uses when it reads the photo.
   final int imageQuality;
 
   /// Runs before the gallery or camera opens, return false to stop the pick.
@@ -44,10 +44,14 @@ class ArsyncImagePicker {
     List<ImageProcessor>? processors,
     ImagePickerUIProvider? uiProvider,
     this.appname = 'This app',
-    this.imageQuality = 20,
+    required this.imageQuality,
     this.canPick,
     this.onRejected,
-  }) : uiConfig = uiConfig ?? const ImagePickerUIConfig(),
+  }) : assert(
+         imageQuality >= 1 && imageQuality <= 100,
+         'imageQuality must be between 1 and 100',
+       ),
+       uiConfig = uiConfig ?? const ImagePickerUIConfig(),
        validators = validators ?? [],
        processors = processors ?? [],
        uiProvider = uiProvider ?? DefaultImagePickerUI();

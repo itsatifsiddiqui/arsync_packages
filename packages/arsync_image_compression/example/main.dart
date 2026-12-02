@@ -8,7 +8,7 @@ class ExamplePage extends StatelessWidget {
   const ExamplePage({super.key});
 
   Future<void> _pickImage(BuildContext context) async {
-    final picker = ArsyncImagePicker()
+    final picker = ArsyncImagePicker(imageQuality: 100)
       ..addProcessor(
         ImageCompressionProcessor(
           targetMaxSizeMB: 2.0,

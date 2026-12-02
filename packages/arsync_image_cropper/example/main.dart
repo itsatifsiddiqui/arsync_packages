@@ -10,7 +10,7 @@ class CropExamplePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final picker = ArsyncImagePicker()
+    final picker = ArsyncImagePicker(imageQuality: 100)
       ..addProcessor(
         ImageCroppingProcessor(
           quality: 90,

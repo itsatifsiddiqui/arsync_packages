@@ -14,7 +14,7 @@ Add both packages to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  arsync_image_picker: ^0.0.5
+  arsync_image_picker: ^0.0.6
   arsync_image_cropper: ^0.0.5
 ```
 
@@ -27,7 +27,7 @@ dependencies:
 import 'package:arsync_image_picker/arsync_image_picker.dart';
 import 'package:arsync_image_cropper/arsync_image_cropper.dart';
 
-final picker = ArsyncImagePicker();
+final picker = ArsyncImagePicker(imageQuality: 100);
 
 // Add cropping processor
 picker.addProcessor(ImageCroppingProcessor());
